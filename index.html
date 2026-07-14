@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরীক্ষার প্রস্তুতি ট্র্যাকার</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090d16;
+  --card: #131a26;
+  --border: #222f43;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #6366f1;
+  --green: #10b981;
+  --gold: #f59e0b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Bengali', sans-serif; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; display: flex; justify-content: center; }
+
+.app-container { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 16px; position: relative; padding-bottom: 60px; }
+
+/* Dynamic Auth Screen */
+#auth-screen { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 360px; text-align: center; }
+.auth-input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: #fff; text-align: center; margin: 16px 0; outline: none; font-size: 16px; }
+.auth-input:focus { border-color: var(--accent); }
+.auth-btn { width: 100%; padding: 12px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-weight: 700; cursor: pointer; font-size: 16px; transition: opacity 0.2s; }
+.auth-btn:hover { opacity: 0.9; }
+
+/* Countdown */
+.countdown-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
+.exam-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
+.days-left { font-size: 36px; font-weight: 800; color: var(--gold); margin-bottom: 12px; }
+.time-row { display: flex; justify-content: center; gap: 12px; }
+.time-box { background: var(--bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; min-width: 60px; }
+.time-num { font-size: 16px; font-weight: 700; }
+.time-lbl { font-size: 10px; color: var(--muted); }
+
+/* Progress */
+.progress-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.bar-container { background: var(--bg); height: 8px; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.4s ease; }
+
+/* Navigation */
+.nav-bar { display: flex; border-bottom: 1px solid var(--border); margin: 8px 0; }
+.nav-btn { flex: 1; padding: 12px; background: none; border: none; color: var(--muted); font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; font-size: 15px; transition: color 0.2s; }
+.nav-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+/* Main List Layout */
+.section-title { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.empty-msg { font-size: 13px; color: var(--muted); text-align: center; padding: 10px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+.subject-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.subject-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: transform 0.2s; }
+.subject-row:hover { transform: translateY(-2px); border-color: #334155; }
+.sub-info { display: flex; align-items: center; gap: 12px; }
+.sub-icon { font-size: 24px; }
+.sub-name { font-weight: 700; font-size: 15px; }
+.sub-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.sub-pct { font-weight: 800; color: var(--accent); }
+.subject-row.locked { opacity: 0.6; }
+.subject-row.locked .sub-icon { filter: grayscale(1); }
+
+/* Chapters view */
+.header-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.back-btn { background: none; border: none; color: var(--accent); font-weight: 700; cursor: pointer; font-size: 15px; }
+.chapter-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; transition: all 0.2s; }
+.chapter-item.clickable { cursor: pointer; }
+.chapter-item.done { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.03); }
+.chk-box { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.chapter-item.done .chk-box { background: var(--green); border-color: var(--green); color: white; }
+.chapter-item.done .ch-name { text-decoration: line-through; color: var(--muted); }
+.add-btn { width: 100%; padding: 12px; background: transparent; border: 2px dashed var(--border); color: var(--muted); border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 8px; font-size: 14px; }
+.add-btn:hover { border-color: var(--muted); color: var(--text); }
+
+/* Routine List */
+.routine-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.rt-date { font-weight: 700; font-size: 14px; }
+.rt-sub { color: var(--text); font-size: 13px; }
+.routine-row.locked { opacity: 0.5; border-color: rgba(255,255,255,0.05); }
+
+/* Routine Sub-Tabs */
+.routine-tabs { display: flex; gap: 8px; margin-bottom: 16px; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.rt-tab { flex: 1; padding: 10px; background: transparent; border: none; color: var(--muted); font-weight: 700; cursor: pointer; border-radius: 6px; font-size: 13px; transition: all 0.2s; }
+.rt-tab.active { background: var(--border); color: var(--text); }
+
+/* All Boards Routine Card */
+.all-board-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.ab-date { font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ab-board-row { display: flex; gap: 8px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+.ab-board-name { font-weight: 700; color: var(--gold); min-width: 65px; flex-shrink: 0; }
+.ab-subjects { color: var(--text); }
+.ab-none { color: var(--muted); font-style: italic; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+.modal.open { display: flex; }
+
+/* Locked Banner */
+.locked-banner { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); color: var(--gold); padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; text-align: center; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Import Area */
+.import-area { text-align: center; margin-top: 10px; padding-top: 20px; border-top: 1px dashed var(--border); }
+.import-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.import-btn:hover { background: var(--border); color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <h2 style="margin-bottom: 8px;">📚 প্রস্তুতি ট্র্যাকার</h2>
+    <p style="font-size: 12px; color: var(--muted);">নতুন করে শুরু করুন অথবা আগের ডেটা লোড করুন</p>
+    
+    <input type="text" id="username-input" class="auth-input" placeholder="আপনার নাম লিখুন" maxlength="20">
+    <button class="auth-btn" onclick="login()">শুরু করুন</button>
+
+    <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
+      <button class="import-btn" onclick="document.getElementById('import-file').click()">📂 আগের JSON ফাইল ইমপোর্ট করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div class="app-container" id="app-container" style="display:none;">
+  
+  <!-- Countdown Card -->
+  <div class="countdown-card">
+    <div class="exam-title" id="cd-title">পরবর্তী পরীক্ষা</div>
+    <div class="days-left" id="cd-days">-- দিন বাকি</div>
+    <div class="time-row">
+      <div class="time-box"><div class="time-num" id="cd-h">00</div><div class="time-lbl">ঘণ্টা</div></div>
+      <div class="time-box"><div class="time-num" id="cd-m">00</div><div class="time-lbl">মিনিট</div></div>
+      <div class="time-box"><div class="time-num" id="cd-s">00</div><div class="time-lbl">সেকেন্ড</div></div>
+    </div>
+  </div>
+
+  <!-- Progress Card -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <div>
+        <h3 id="welcome-text">হ্যালো!</h3>
+        <p style="font-size:12px; color:var(--muted)">সামগ্রিক প্রস্তুতি প্রগ্রেস</p>
+      </div>
+      <div style="font-size:24px; font-weight:800; color:var(--green)" id="total-pct">0%</div>
+    </div>
+    <div class="bar-container"><div class="bar-fill" id="total-bar"></div></div>
+  </div>
+
+  <!-- Nav Tabs -->
+  <div class="nav-bar">
+    <button class="nav-btn active" id="btn-tab-main" onclick="switchView('main')">📚 প্রস্তুতি</button>
+    <button class="nav-btn" id="btn-tab-rt" onclick="switchView('routine')">📅 রুটিন</button>
+  </div>
+
+  <!-- Subject List View -->
+  <div id="page-main">
+    <div id="subject-list-container"></div>
+    
+    <div class="import-area">
+      <button class="import-btn" onclick="document.getElementById('import-file').click()">📂 পুরোনো ডেটা ব্যাকআপ লোড করুন (JSON)</button>
+    </div>
+  </div>
+  
+  <!-- Chapters View (Hidden initially) -->
+  <div id="page-chapters" style="display:none;">
+    <div class="header-actions">
+      <button class="back-btn" onclick="goBack()">← বিষয়সমূহ</button>
+      <h3 id="current-subject-name">বিষয়</h3>
+    </div>
+    
+    <div id="locked-banner" class="locked-banner" style="display: none;">
+      🔒 এই বিষয়ের পরীক্ষা সম্পন্ন হয়েছে, তাই এডিট লক করা হয়েছে।
+    </div>
+
+    <div id="chapters-list"></div>
+    <button id="btn-add-chapter" class="add-btn" onclick="openAddModal()">+ নতুন অধ্যায়/আইটেম যোগ করুন</button>
+  </div>
+
+  <!-- Routine View (Hidden initially) -->
+  <div id="page-routine" style="display:none;">
+    
+    <!-- Sub Tabs for Routine -->
+    <div class="routine-tabs">
+      <button id="rt-tab-my" class="rt-tab active" onclick="switchRtTab('my')">আমার রুটিন</button>
+      <button id="rt-tab-all" class="rt-tab" onclick="switchRtTab('all')">সকল বোর্ডের রুটিন</button>
+    </div>
+
+    <!-- My Routine -->
+    <div id="my-routine-list"></div>
+
+    <!-- All Boards Routine -->
+    <div id="all-boards-list" style="display: none;"></div>
+
+  </div>
+</div>
+
+<!-- Add Chapter Modal -->
+<div class="modal" id="add-modal">
+  <div class="auth-box">
+    <h3 style="margin-bottom:10px;">📝 নতুন আইটেম যোগ</h3>
+    <input type="text" id="ch-title-input" class="auth-input" placeholder="অধ্যায় বা টপিকের নাম">
+    <div style="display:flex; gap:10px;">
+      <button class="auth-btn" style="background:var(--border); color:var(--muted);" onclick="closeAddModal()">বাতিল</button>
+      <button class="auth-btn" onclick="submitChapter()">যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden File Input for Import -->
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+
+<script>
+// ডেটা: আপনার রুটিন
+const SUBJECTS = [
+  {id:1, name:"কুরআন মাজীদ", icon:"📖", examDate:"2026-07-02"}, 
+  {id:2, name:"আরবি সাহিত্য", icon:"🌙", examDate:"2026-07-04"},
+  {id:3, name:"বাংলা ১ম পত্র", icon:"🇧🇩", examDate:"2026-07-06"},
+  {id:4, name:"বাংলা ২য় পত্র", icon:"✍️", examDate:"2026-07-08"},
+  {id:5, name:"ইংরেজি ১ম পত্র", icon:"🇬🇧", examDate:"2026-07-11"},
+  {id:6, name:"ইংরেজি ২য় পত্র", icon:"📝", examDate:"2026-07-13"},
+  {id:7, name:"হাদিস শরীফ", icon:"🕌", examDate:"2026-07-16"},
+  {id:8, name:"আল-ফিকহ ১ম", icon:"⚖️", examDate:"2026-07-18"},
+  {id:10,name:"তথ্য ও যোগা. প্র.", icon:"💻", examDate:"2026-07-22"},
+  {id:11,name:"পদার্থ ১ম পত্র", icon:"⚡", examDate:"2026-07-25"},
+  {id:12,name:"পদার্থ ২য় পত্র", icon:"🔭", examDate:"2026-07-27"},
+  {id:13,name:"রসায়ন ১ম পত্র", icon:"⚗️", examDate:"2026-07-29"},
+  {id:14,name:"রসায়ন ২য় পত্র", icon:"🧪", examDate:"2026-08-01"},
+  {id:15,name:"জীববিজ্ঞান ১ম", icon:"🌱", examDate:"2026-08-02"},
+  {id:16,name:"জীববিজ্ঞান ২য়", icon:"🧬", examDate:"2026-08-04"},
+  {id:17,name:"গণিত ১ম পত্র", icon:"🔢", examDate:"2026-08-06"},
+  {id:18,name:"গণিত ২য় পত্র", icon:"📐", examDate:"2026-08-08"},
+];
+
+const ROUTINE = [
+  {date:"2026-07-02", day:"বৃহস্পতিবার", sub:"কুরআন মাজীদ"},
+  {date:"2026-07-04", day:"শনিবার", sub:"আরবি সাহিত্য"},
+  {date:"2026-07-06", day:"সোমবার", sub:"বাংলা ১ম পত্র"},
+  {date:"2026-07-08", day:"বুধবার", sub:"বাংলা ২য় পত্র"},
+  {date:"2026-07-11", day:"শনিবার", sub:"ইংরেজি ১ম পত্র"},
+  {date:"2026-07-13", day:"সোমবার", sub:"ইংরেজি ২য় পত্র"},
+  {date:"2026-07-16", day:"বৃহস্পতিবার", sub:"হাদিস শরীফ"},
+  {date:"2026-07-18", day:"শনিবার", sub:"আল-ফিকহ ১ম পত্র"},
+  {date:"2026-07-22", day:"বুধবার", sub:"তথ্য ও যোগাযোগ প্রযুক্তি"},
+  {date:"2026-07-25", day:"শনিবার", sub:"পদার্থবিজ্ঞান ১ম পত্র"},
+  {date:"2026-07-27", day:"সোমবার", sub:"পদার্থবিজ্ঞান ২য় পত্র"},
+  {date:"2026-07-29", day:"বুধবার", sub:"রসায়ন ১ম পত্র"},
+  {date:"2026-08-01", day:"শনিবার", sub:"রসায়ন ২য় পত্র"},
+  {date:"2026-08-02", day:"রবিবার", sub:"জীববিজ্ঞান ১ম পত্র"},
+  {date:"2026-08-04", day:"মঙ্গলবার", sub:"জীববিজ্ঞান ২য় পত্র"},
+  {date:"2026-08-06", day:"বৃহস্পতিবার", sub:"উচ্চতর গণিত ১ম পত্র"},
+  {date:"2026-08-08", day:"শনিবার", sub:"উচ্চতর গণিত ২য় পত্র"},
+];
+
+// ডেটা: সকল বোর্ডের বিস্তারিত রুটিন (আপনার দেওয়া PDF অনুযায়ী)
+const ALL_BOARDS_ROUTINE = [
+  { date:"2026-07-02", day:"বৃহস্পতিবার", hsc:"বাংলা ১ম পত্র", alim:"কুরআন মাজিদ", tech:"বাংলা-১ ও বাংলা-২ (বিএমটি, ভোকেশনাল, ডিপ্লোমা)" },
+  { date:"2026-07-04", day:"শনিবার", hsc:"বাংলা ২য় পত্র", alim:"আরবি ১ম পত্র, আরবি সাহিত্য", tech:"ইংরেজি-১ ও ইংরেজি-২" },
+  { date:"2026-07-06", day:"সোমবার", hsc:"ইংরেজি ১ম পত্র", alim:"বাংলা ১ম পত্র", tech:"কম্পিউটার অফিস এ্যাপ্লিকেশন, ক্যারিয়ার গাইডেন্স" },
+  { date:"2026-07-08", day:"বুধবার", hsc:"ইংরেজি ২য় পত্র", alim:"বাংলা ২য় পত্র", tech:"বিজনেস ইংলিশ, ব্যবসায় গণিত, পদার্থ বিজ্ঞান-২/১, হিসাব বিজ্ঞান" },
+  { date:"2026-07-11", day:"শনিবার", hsc:"তথ্য ও যোগাযোগ প্রযুক্তি", alim:"ইংরেজি ১ম পত্র", tech:"হিসাব বিজ্ঞান নীতি, রসায়ন-২/১, ব্যাংকিং ও বীমা" },
+  { date:"2026-07-13", day:"সোমবার", hsc:"পদার্থ/হিসাববিজ্ঞান/যুক্তিবিদ্যা ১ম পত্র", alim:"ইংরেজি ২য় পত্র", tech:"অফিস ম্যানেজমেন্ট, অর্থনীতি ও বাণিজ্যিক ভূগোল" },
+  { date:"2026-07-15", day:"বুধবার", hsc:"পদার্থ/হিসাববিজ্ঞান/যুক্তিবিদ্যা ২য় পত্র", alim:"আরবি ২য় পত্র", tech:"ব্যবসায় সংগঠন ও ব্যবস্থাপনা, উচ্চতর গণিত, উচ্চতর হিসাব বিজ্ঞান" },
+  { date:"2026-07-16", day:"বৃহস্পতিবার", hsc:"ভূগোল ১ম পত্র, উচ্চাঙ্গ সংগীত, আরবি ১ম পত্র, পালি ১ম পত্র", alim:"হাদিস ও উসূলুল হাদিস", tech: null },
+  { date:"2026-07-18", day:"শনিবার", hsc:"রসায়ন/ইতিহাস/ইসলামের ইতিহাস/গৃহ ব্যবস্থাপনা ১ম পত্র, ভূগোল ২য়, ইত্যাদি", alim:"আল ফিকহ ১ম পত্র", tech:"মার্কেটিং, ট্রেড-১ (২য়/১ম পত্র), শর্ট হ্যান্ড" },
+  { date:"2026-07-19", day:"রবিবার", hsc:"উৎপাদন ব্যবস্থাপনা ১ম পত্র", alim:"আল ফিকহ ২য় পত্র", tech: null },
+  { date:"2026-07-22", day:"বুধবার", hsc:"রসায়ন/ইতিহাস/ইসলামের ইতিহাস/গৃহ ব্যবস্থাপনা/উৎপাদন ব্যবস্থাপনা ২য়", alim:"তথ্য ও যোগাযোগ প্রযুক্তি", tech:"কম্পিউটারাইজড একাউন্টিং, ট্রেড-২, প্রডাকশন প্লানিং" },
+  { date:"2026-07-23", day:"বৃহস্পতিবার", hsc:"অর্থনীতি ১ম পত্র, প্রকৌশল অঙ্কন ১ম", alim: null, tech: null },
+  { date:"2026-07-25", day:"শনিবার", hsc:"অর্থনীতি ২য় পত্র, প্রকৌশল অঙ্কন ২য়", alim:"বালাগাত, পদার্থবিজ্ঞান ১ম, তাজভিদ ১ম", tech:"ডিজিটাল টেকনোলজি, ঐচ্ছিক বিষয়" },
+  { date:"2026-07-27", day:"সোমবার", hsc:"পৌরনীতি/জীববিজ্ঞান/ব্যবসায় সংগঠন/খাদ্য ও পুষ্টি ১ম পত্র", alim:"ইসলামের ইতিহাস, পদার্থবিজ্ঞান ২য়, তাজভিদ ২য়", tech:"হিউম্যান রিসোর্স ম্যানেজমেন্ট" },
+  { date:"2026-07-29", day:"বুধবার", hsc:"পৌরনীতি/জীববিজ্ঞান/ব্যবসায় সংগঠন/খাদ্য ও পুষ্টি ২য় পত্র", alim:"রসায়ন/অর্থনীতি/পৌরনীতি/উর্দু/ফার্সি ১ম পত্র", tech:"ই-মার্কেটিং/ই-বিজনেস" },
+  { date:"2026-07-30", day:"বৃহস্পতিবার", hsc:"মনোবিজ্ঞান/কৃষিশিক্ষা/মৃত্তিকা/চারু ও কারুকলা/নাট্যকলা/পরিসংখ্যান ১ম", alim: null, tech: null },
+  { date:"2026-08-01", day:"শনিবার", hsc:"মনোবিজ্ঞান/কৃষিশিক্ষা/মৃত্তিকা/চারু ও কারুকলা/নাট্যকলা/পরিসংখ্যান ২য়", alim:"রসায়ন/অর্থনীতি/পৌরনীতি/উর্দু/ফার্সি ২য় পত্র", tech:"ফিন্যান্সিয়াল কাস্টমার সার্ভিসেস" },
+  { date:"2026-08-02", day:"রবিবার", hsc:"উচ্চতর গণিত/ইসলাম শিক্ষা/গার্হস্থ্য বিজ্ঞান/সংস্কৃত/লঘু সংগীত ১ম", alim:"জীববিজ্ঞান ১ম পত্র", tech: null },
+  { date:"2026-08-04", day:"মঙ্গলবার", hsc:"উচ্চতর গণিত/ইসলাম শিক্ষা/গার্হস্থ্য বিজ্ঞান/সংস্কৃত/লঘু সংগীত ২য়", alim:"জীববিজ্ঞান ২য় পত্র", tech: null },
+  { date:"2026-08-06", day:"বৃহস্পতিবার", hsc:"ফিন্যান্স/শিশু বিকাশ/ক্রীড়া/সমাজবিজ্ঞান/সমাজকর্ম ১ম পত্র", alim:"উচ্চতর গণিত ১ম পত্র", tech: null },
+  { date:"2026-08-08", day:"শনিবার", hsc:"ফিন্যান্স/শিশু বিকাশ/ক্রীড়া/সমাজবিজ্ঞান/সমাজকর্ম ২য় পত্র", alim:"উচ্চতর গণিত ২য় পত্র", tech: null },
+];
+
+const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBn(n) { return n.toString().split('').map(c => bnNums[parseInt(c)] || c).join(''); }
+function getLocalTodayStr() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+let user = "";
+let db = {};
+let currentSubId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  if (user) {
+    document.getElementById("auth-screen").style.display = "none";
+    document.getElementById("app-container").style.display = "flex";
+    initApp();
+  }
+});
+
+function loadStorage() {
+  user = localStorage.getItem("clean_user") || "";
+  try {
+    db = JSON.parse(localStorage.getItem("clean_db")) || {};
+  } catch(e) { db = {}; }
+  SUBJECTS.forEach(s => { if(!db[s.id]) db[s.id] = []; });
+}
+
+function saveStorage() {
+  localStorage.setItem("clean_db", JSON.stringify(db));
+  localStorage.setItem("clean_user", user);
+}
+
+function login() {
+  const input = document.getElementById("username-input").value.trim();
+  if(!input) return;
+  user = input;
+  saveStorage();
+  document.getElementById("auth-screen").style.display = "none";
+  document.getElementById("app-container").style.display = "flex";
+  initApp();
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const oldDb = parsed.data || parsed;
+      if (parsed.name) user = parsed.name;
+      SUBJECTS.forEach(s => {
+        if (oldDb[s.id] && Array.isArray(oldDb[s.id])) {
+          db[s.id] = oldDb[s.id].map(item => ({ name: item.name, done: item.done || false }));
+        } else {
+          db[s.id] = [];
+        }
+      });
+      saveStorage();
+      document.getElementById("auth-screen").style.display = "none";
+      document.getElementById("app-container").style.display = "flex";
+      initApp();
+      alert("✅ আগের ডেটা সফলভাবে ইমপোর্ট হয়েছে!");
+    } catch (err) {
+      alert("❌ ফাইলটি সঠিক নয় বা এরর হয়েছে!");
+    }
+    event.target.value = ''; 
+  };
+  reader.readAsText(file);
+}
+
+function initApp() {
+  document.getElementById("welcome-text").textContent = `হ্যালো, ${user}! 👋`;
+  calculateProgress();
+  renderSubjects();
+  renderMyRoutine();
+  renderAllBoardsRoutine();
+  startCountdown();
+}
+
+function startCountdown() {
+  function updateTimer() {
+    const now = new Date();
+    const localTodayStr = getLocalTodayStr();
+    
+    const upcoming = SUBJECTS.filter(s => {
+      if (s.examDate > localTodayStr) return true;
+      if (s.examDate === localTodayStr && now.getHours() < 13) return true; 
+      return false;
+    });
+
+    if(upcoming.length === 0) {
+      document.getElementById("cd-title").textContent = "🎉 সব পরীক্ষা শেষ!";
+      document.getElementById("cd-days").textContent = toBn(0) + " দিন";
+      document.getElementById("cd-h").textContent = "০০";
+      document.getElementById("cd-m").textContent = "০০";
+      document.getElementById("cd-s").textContent = "০০";
+      return;
+    }
+    
+    upcoming.sort((a,b) => new Date(a.examDate) - new Date(b.examDate));
+    const next = upcoming[0];
+    
+    const targetTime = new Date(`${next.examDate}T10:00:00`);
+    const diff = targetTime.getTime() - now.getTime();
+    document.getElementById("cd-title").textContent = `🎯 পরবর্তী: ${next.name}`;
+    
+    if(diff <= 0) {
+      document.getElementById("cd-days").textContent = "চলমান 📝";
+      document.getElementById("cd-h").textContent = "০০";
+      document.getElementById("cd-m").textContent = "০০";
+      document.getElementById("cd-s").textContent = "০০";
+      return;
+    }
+    
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000); 
+    const s = Math.floor((diff % 60000) / 1000);
+    
+    document.getElementById("cd-days").textContent = `${toBn(d)} দিন বাকি`;
+    document.getElementById("cd-h").textContent = toBn(h).padStart(2,'০');
+    document.getElementById("cd-m").textContent = toBn(m).padStart(2,'০');
+    document.getElementById("cd-s").textContent = toBn(s).padStart(2,'০');
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+}
+
+function calculateProgress() {
+  let done = 0, total = 0;
+  SUBJECTS.forEach(s => {
+    const list = db[s.id] || [];
+    total += list.length;
+    done += list.filter(c => c.done).length;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("total-pct").textContent = pct + "%";
+  document.getElementById("total-bar").style.width = pct + "%";
+}
+
+function renderSubjects() {
+  const container = document.getElementById("subject-list-container");
+  container.innerHTML = "";
+  const todayStr = getLocalTodayStr();
+  
+  let activeHtml = '<div class="section-title">চলমান বিষয়সমূহ</div><div class="subject-grid">';
+  let archiveHtml = '<div class="section-title" style="margin-top: 24px;">আর্কাইভ (সম্পন্ন পরীক্ষা)</div><div class="subject-grid">';
+  let hasActive = false; let hasArchive = false;
+  
+  SUBJECTS.forEach(s => {
+    const list = db[s.id] || [];
+    const done = list.filter(c => c.done).length;
+    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+    const isLocked = s.examDate < todayStr;
+    
+    const rowHtml = `
+      <div class="subject-row ${isLocked ? 'locked' : ''}" onclick="openSubject(${s.id})">
+        <div class="sub-info">
+          <span class="sub-icon">${isLocked ? '🔒' : s.icon}</span>
+          <div>
+            <div class="sub-name">${s.name}</div>
+            <div class="sub-date">📅 ${toBn(s.examDate.split('-').reverse().join('/'))}</div>
+          </div>
+        </div>
+        <div class="sub-pct">${isLocked ? '<span style="font-size:11px; color:var(--green)">✅ সম্পন্ন</span>' : pct + '%'}</div>
+      </div>
+    `;
+    
+    if (isLocked) { archiveHtml += rowHtml; hasArchive = true; } 
+    else { activeHtml += rowHtml; hasActive = true; }
+  });
+  
+  activeHtml += '</div>'; archiveHtml += '</div>';
+  container.innerHTML = (hasActive ? activeHtml : '<div class="empty-msg">কোনো চলমান বিষয় নেই।</div>') + (hasArchive ? archiveHtml : '');
+}
+
+function openSubject(id) {
+  currentSubId = id;
+  const s = SUBJECTS.find(x => x.id === id);
+  const isLocked = s.examDate < getLocalTodayStr();
+  
+  document.getElementById("current-subject-name").textContent = s.name;
+  document.getElementById("page-main").style.display = "none";
+  document.getElementById("page-chapters").style.display = "block";
+  document.getElementById("locked-banner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("btn-add-chapter").style.display = isLocked ? "none" : "block";
+  renderChapters(isLocked);
+}
+
+function goBack() {
+  currentSubId = null;
+  document.getElementById("page-chapters").style.display = "none";
+  document.getElementById("page-main").style.display = "block";
+  calculateProgress();
+  renderSubjects();
+}
+
+function renderChapters(isLocked) {
+  const container = document.getElementById("chapters-list");
+  container.innerHTML = "";
+  const list = db[currentSubId] || [];
+  
+  if(list.length === 0) {
+    container.innerHTML = `<p style="text-align:center; padding:20px; color:var(--muted); font-size:14px;">কোনো আইটেম নেই। নিচে ক্লিক করে যোগ করুন।</p>`;
+    return;
+  }
+  
+  list.forEach((ch, idx) => {
+    const item = document.createElement("div");
+    item.className = `chapter-item ${ch.done ? 'done' : ''} ${!isLocked ? 'clickable' : ''}`;
+    if (!isLocked) { item.onclick = () => toggleChapter(idx); }
+    item.innerHTML = `
+      <div class="chk-box">${ch.done ? '✓' : ''}</div>
+      <span class="ch-name">${toBn(idx+1)}. ${ch.name}</span>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function toggleChapter(idx) {
+  db[currentSubId][idx].done = !db[currentSubId][idx].done;
+  saveStorage();
+  const s = SUBJECTS.find(x => x.id === currentSubId);
+  renderChapters(s.examDate < getLocalTodayStr());
+}
+
+function openAddModal() { 
+  document.getElementById("add-modal").classList.add("open"); 
+  setTimeout(() => document.getElementById("ch-title-input").focus(), 100);
+}
+
+function closeAddModal() { 
+  document.getElementById("add-modal").classList.remove("open"); 
+  document.getElementById("ch-title-input").value = ""; 
+}
+
+function submitChapter() {
+  const name = document.getElementById("ch-title-input").value.trim();
+  if(!name) return;
+  db[currentSubId].push({ name, done: false });
+  saveStorage();
+  closeAddModal();
+  const s = SUBJECTS.find(x => x.id === currentSubId);
+  renderChapters(s.examDate < getLocalTodayStr());
+}
+
+// ==== Routine Logics ====
+function renderMyRoutine() {
+  const container = document.getElementById("my-routine-list");
+  container.innerHTML = "";
+  const todayStr = getLocalTodayStr();
+  
+  ROUTINE.forEach(r => {
+    const isLocked = r.date < todayStr;
+    const div = document.createElement("div");
+    div.className = `routine-row ${isLocked ? 'locked' : ''}`;
+    div.innerHTML = `
+      <div>
+        <div class="rt-date">${toBn(r.date.split('-').reverse().join('/'))} (${r.day})</div>
+        <div class="rt-sub">${isLocked ? '🔒 ' : ''}${r.sub}</div>
+      </div>
+      <div style="font-size:11px; color:${isLocked ? 'var(--muted)' : 'var(--gold)'}; font-weight:700;">
+        ${isLocked ? '✅ সম্পন্ন' : '⏰ সকাল ১০:০০ টা'}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderAllBoardsRoutine() {
+  const container = document.getElementById("all-boards-list");
+  container.innerHTML = "";
+  const todayStr = getLocalTodayStr();
+  
+  ALL_BOARDS_ROUTINE.forEach(r => {
+    const isLocked = r.date < todayStr;
+    const div = document.createElement("div");
+    div.className = `all-board-card ${isLocked ? 'locked' : ''}`;
+    if(isLocked) div.style.opacity = "0.6";
+
+    div.innerHTML = `
+      <div class="ab-date">📅 ${toBn(r.date.split('-').reverse().join('/'))} (${r.day}) ${isLocked ? '<span style="color:var(--green); font-size: 11px; margin-left:8px;">✅ সম্পন্ন</span>' : ''}</div>
+      <div class="ab-board-row">
+        <div class="ab-board-name">সাধারণ:</div>
+        <div class="ab-subjects">${r.hsc ? r.hsc : '<span class="ab-none">পরীক্ষা নেই</span>'}</div>
+      </div>
+      <div class="ab-board-row">
+        <div class="ab-board-name">মাদ্রাসা:</div>
+        <div class="ab-subjects">${r.alim ? r.alim : '<span class="ab-none">পরীক্ষা নেই</span>'}</div>
+      </div>
+      <div class="ab-board-row">
+        <div class="ab-board-name">কারিগরি:</div>
+        <div class="ab-subjects">${r.tech ? r.tech : '<span class="ab-none">পরীক্ষা নেই</span>'}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function switchRtTab(tab) {
+  document.getElementById("rt-tab-my").classList.toggle("active", tab === 'my');
+  document.getElementById("rt-tab-all").classList.toggle("active", tab === 'all');
+  
+  document.getElementById("my-routine-list").style.display = tab === 'my' ? 'block' : 'none';
+  document.getElementById("all-boards-list").style.display = tab === 'all' ? 'block' : 'none';
+}
+
+function switchView(view) {
+  document.getElementById("page-main").style.display = view === 'main' ? 'block' : 'none';
+  document.getElementById("page-routine").style.display = view === 'routine' ? 'block' : 'none';
+  document.getElementById("page-chapters").style.display = 'none';
+  
+  document.getElementById("btn-tab-main").classList.toggle("active", view === 'main');
+  document.getElementById("btn-tab-rt").classList.toggle("active", view === 'routine');
+  
+  if(view === 'main') { calculateProgress(); renderSubjects(); }
+}
+</script>
+</body>
+</html>
