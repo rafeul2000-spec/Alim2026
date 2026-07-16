@@ -131,12 +131,11 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
     
     <input type="text" id="username-input" class="auth-input" placeholder="আপনার নাম লিখুন" maxlength="20">
     
-    <!-- Group Selection -->
+    <!-- Group Selection (Only Madrasa) -->
     <select id="group-select" class="auth-select">
       <option value="" disabled selected>আপনার গ্রুপ নির্বাচন করুন</option>
-      <option value="madrasa">মাদ্রাসা (আলিম সাধারণ)</option>
-      <option value="science">বিজ্ঞান (HSC Science)</option>
-      <option value="arts">মানবিক (HSC Arts)</option>
+      <option value="madrasa_general">মাদ্রাসা সাধারণ (Alim General)</option>
+      <option value="madrasa_science">মাদ্রাসা বিজ্ঞান (Alim Science)</option>
     </select>
 
     <button class="auth-btn" onclick="login()">শুরু করুন</button>
@@ -243,10 +242,10 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
 </div>
 
 <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
-<script>
-// --- Dynamic Database for Different Groups ---
+  <script>
+// --- Dynamic Database for Madrasa Groups ---
 const ALL_GROUPS_SUBJECTS = {
-  madrasa: [
+  madrasa_general: [
     {id:201, name:"কুরআন মাজিদ", icon:"📖", examDate:"2026-07-02"},
     {id:205, name:"আরবি ১ম পত্র", icon:"🌙", examDate:"2026-07-04"},
     {id:236, name:"বাংলা ১ম পত্র", icon:"🇧🇩", examDate:"2026-07-06"},
@@ -263,39 +262,30 @@ const ALL_GROUPS_SUBJECTS = {
     {id:241, name:"পৌরনীতি ও সুশাসন ১ম", icon:"🏛️", examDate:"2026-07-29"},
     {id:242, name:"পৌরনীতি ও সুশাসন ২য়", icon:"⚖️", examDate:"2026-08-01"},
   ],
-  science: [
-    {id:101, name:"বাংলা ১ম পত্র", icon:"🇧🇩", examDate:"2026-07-02"},
-    {id:102, name:"বাংলা ২য় পত্র", icon:"✍️", examDate:"2026-07-04"},
-    {id:107, name:"ইংরেজি ১ম পত্র", icon:"🇬🇧", examDate:"2026-07-06"},
-    {id:108, name:"ইংরেজি ২য় পত্র", icon:"📝", examDate:"2026-07-08"},
-    {id:275, name:"তথ্য ও যোগা. প্র.", icon:"💻", examDate:"2026-07-11"},
-    {id:174, name:"পদার্থবিজ্ঞান ১ম", icon:"⚡", examDate:"2026-07-13"},
-    {id:175, name:"পদার্থবিজ্ঞান ২য়", icon:"🔭", examDate:"2026-07-15"},
-    {id:176, name:"রসায়ন ১ম পত্র", icon:"⚗️", examDate:"2026-07-18"},
-    {id:177, name:"রসায়ন ২য় পত্র", icon:"🧪", examDate:"2026-07-22"},
-    {id:178, name:"জীববিজ্ঞান ১ম", icon:"🌱", examDate:"2026-07-27"},
-    {id:179, name:"জীববিজ্ঞান ২য়", icon:"🧬", examDate:"2026-07-29"},
-    {id:265, name:"উচ্চতর গণিত ১ম", icon:"🔢", examDate:"2026-08-02"},
-    {id:266, name:"উচ্চতর গণিত ২য়", icon:"📐", examDate:"2026-08-04"},
-  ],
-  arts: [
-    {id:101, name:"বাংলা ১ম পত্র", icon:"🇧🇩", examDate:"2026-07-02"},
-    {id:102, name:"বাংলা ২য় পত্র", icon:"✍️", examDate:"2026-07-04"},
-    {id:107, name:"ইংরেজি ১ম পত্র", icon:"🇬🇧", examDate:"2026-07-06"},
-    {id:108, name:"ইংরেজি ২য় পত্র", icon:"📝", examDate:"2026-07-08"},
-    {id:275, name:"তথ্য ও যোগা. প্র.", icon:"💻", examDate:"2026-07-11"},
-    {id:253, name:"যুক্তিবিদ্যা ১ম", icon:"🧠", examDate:"2026-07-13"},
-    {id:254, name:"যুক্তিবিদ্যা ২য়", icon:"💡", examDate:"2026-07-15"},
-    {id:267, name:"ইসলামের ইতিহাস ১ম", icon:"🕌", examDate:"2026-07-18"},
-    {id:268, name:"ইসলামের ইতিহাস ২য়", icon:"📜", examDate:"2026-07-22"},
-    {id:109, name:"অর্থনীতি ১ম পত্র", icon:"📈", examDate:"2026-07-23"},
-    {id:110, name:"অর্থনীতি ২য় পত্র", icon:"📉", examDate:"2026-07-25"},
-    {id:269, name:"পৌরনীতি ১ম পত্র", icon:"🏛️", examDate:"2026-07-27"},
-    {id:270, name:"পৌরনীতি ২য় পত্র", icon:"⚖️", examDate:"2026-07-29"},
+  madrasa_science: [
+    {id:201, name:"কুরআন মাজিদ", icon:"📖", examDate:"2026-07-02"},
+    {id:205, name:"আরবি ১ম পত্র", icon:"🌙", examDate:"2026-07-04"},
+    {id:236, name:"বাংলা ১ম পত্র", icon:"🇧🇩", examDate:"2026-07-06"},
+    {id:237, name:"বাংলা ২য় পত্র", icon:"✍️", examDate:"2026-07-08"},
+    {id:238, name:"ইংরেজি ১ম পত্র", icon:"🇬🇧", examDate:"2026-07-11"},
+    {id:239, name:"ইংরেজি ২য় পত্র", icon:"📝", examDate:"2026-07-13"},
+    {id:206, name:"আরবি ২য় পত্র", icon:"🕌", examDate:"2026-07-15"},
+    {id:202, name:"হাদিস ও উসূলুল হাদিস", icon:"📜", examDate:"2026-07-16"},
+    {id:203, name:"আল ফিকহ ১ম পত্র", icon:"⚖️", examDate:"2026-07-18"},
+    {id:204, name:"আল ফিকহ ২য় পত্র", icon:"⚖️", examDate:"2026-07-19"},
+    {id:240, name:"তথ্য ও যোগাযোগ প্রযুক্তি", icon:"💻", examDate:"2026-07-22"},
+    {id:224, name:"পদার্থবিজ্ঞান ১ম", icon:"⚡", examDate:"2026-07-25"},
+    {id:225, name:"পদার্থবিজ্ঞান ২য়", icon:"🔭", examDate:"2026-07-27"},
+    {id:226, name:"রসায়ন ১ম পত্র", icon:"⚗️", examDate:"2026-07-29"},
+    {id:227, name:"রসায়ন ২য় পত্র", icon:"🧪", examDate:"2026-08-01"},
+    {id:230, name:"জীববিজ্ঞান ১ম", icon:"🌱", examDate:"2026-08-02"},
+    {id:231, name:"জীববিজ্ঞান ২য়", icon:"🧬", examDate:"2026-08-04"},
+    {id:228, name:"উচ্চতর গণিত ১ম", icon:"🔢", examDate:"2026-08-06"},
+    {id:229, name:"উচ্চতর গণিত ২য়", icon:"📐", examDate:"2026-08-08"},
   ]
 };
 
-// ডেটা: সকল বোর্ডের বিস্তারিত রুটিন 
+// ডেটা: সকল বোর্ডের বিস্তারিত রুটিন (আপনার পিডিএফ অনুযায়ী অপরিবর্তিত)
 const ALL_BOARDS_ROUTINE = [
   { date:"2026-07-02", day:"বৃহস্পতিবার", hsc:"বাংলা ১ম পত্র", alim:"কুরআন মাজিদ", tech:"বাংলা-১ ও ২" },
   { date:"2026-07-04", day:"শনিবার", hsc:"বাংলা ২য় পত্র", alim:"আরবি ১ম, আরবি সাহিত্য", tech:"ইংরেজি-১ ও ২" },
@@ -326,8 +316,7 @@ function getLocalTodayStr() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 }
-  // === স্মার্ট লক লজিক ===
-// পরীক্ষার দিন সন্ধ্যা ৬টা (18:00) বাজলে বিষয়টি সম্পূর্ণ লক বা আর্কাইভে চলে যাবে
+    // === স্মার্ট লক লজিক ===
 function checkIsLocked(examDateStr) {
   const lockTime = new Date(examDateStr + "T18:00:00");
   return new Date() >= lockTime;
@@ -355,7 +344,7 @@ function loadStorage() {
   if(userGroup && ALL_GROUPS_SUBJECTS[userGroup]) {
     SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup];
   } else {
-    SUBJECTS = ALL_GROUPS_SUBJECTS['madrasa']; 
+    SUBJECTS = ALL_GROUPS_SUBJECTS['madrasa_general']; 
   }
   
   try {
@@ -398,7 +387,7 @@ function importData(event) {
       const oldDb = parsed.data || parsed;
       if (parsed.name) user = parsed.name;
       
-      if(!userGroup) { userGroup = 'madrasa'; SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup]; }
+      if(!userGroup) { userGroup = 'madrasa_general'; SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup]; }
 
       SUBJECTS.forEach(s => {
         if (oldDb[s.id] && Array.isArray(oldDb[s.id])) {
@@ -423,7 +412,7 @@ function importData(event) {
 function initApp() {
   document.getElementById("welcome-text").textContent = `হ্যালো, ${user}! 👋`;
   
-  const groupNames = { madrasa: "আলিম সাধারণ", science: "HSC বিজ্ঞান", arts: "HSC মানবিক" };
+  const groupNames = { madrasa_general: "আলিম সাধারণ", madrasa_science: "আলিম বিজ্ঞান" };
   document.getElementById("group-badge").textContent = groupNames[userGroup] + " • সামগ্রিক প্রগ্রেস";
   
   calculateGlobalProgress();
@@ -462,7 +451,6 @@ function startCountdown() {
     const diff = targetTime.getTime() - now.getTime();
     document.getElementById("cd-title").textContent = `🎯 পরবর্তী: ${next.name}`;
     
-    // সকাল ১০টা থেকে দুপুর ১টা পর্যন্ত "পরীক্ষা চলমান" দেখাবে
     if(diff <= 0) {
       document.getElementById("cd-days").textContent = "পরীক্ষা চলমান 📝";
       document.getElementById("cd-days").style.fontSize = "28px";
@@ -508,8 +496,8 @@ function updateSubjectLiveProgress(subjectId) {
   document.getElementById("ch-progress-text").textContent = `${toBn(done)}/${toBn(total)} সম্পন্ন`;
   document.getElementById("ch-progress-pct").textContent = pct + "%";
   document.getElementById("ch-progress-bar").style.width = pct + "%";
-  }
-  function renderSubjects() {
+    }
+    function renderSubjects() {
   const container = document.getElementById("subject-list-container");
   container.innerHTML = "";
   
@@ -522,7 +510,6 @@ function updateSubjectLiveProgress(subjectId) {
     const done = list.filter(c => c.done).length;
     const pct = list.length ? Math.round((done / list.length) * 100) : 0;
     
-    // নতুন লজিক: সন্ধ্যা ৬টার পর লক হবে
     const isLocked = checkIsLocked(s.examDate);
     
     const rowHtml = `
