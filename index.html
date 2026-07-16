@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>পরীক্ষার প্রস্তুতি ট্র্যাকার | Premium</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,22 +21,26 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; padding: 20px; display: flex; justify-content: center; background-attachment: fixed; }
+body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; padding: 16px; display: flex; justify-content: center; background-attachment: fixed; }
 
 .app-container { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 16px; position: relative; padding-bottom: 70px; }
 
-/* Dynamic Auth Screen */
+/* Auth Screen */
 #auth-screen { position: fixed; inset: 0; background: var(--bg-gradient); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(10px); }
-.auth-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 32px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px); }
-.auth-input, .auth-select { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: #fff; text-align: center; margin: 10px 0; outline: none; font-size: 15px; transition: all 0.3s; }
-.auth-select { text-align-last: center; cursor: pointer; }
+.auth-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 32px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px); }
+.auth-select { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.4); color: #fff; text-align: center; margin: 16px 0; outline: none; font-size: 15px; cursor: pointer; transition: all 0.3s; }
 .auth-select option { background: #0f172a; color: #fff; }
-.auth-input:focus, .auth-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-.auth-btn { width: 100%; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #4f46e5); border: none; color: #fff; font-weight: 700; cursor: pointer; font-size: 16px; box-shadow: 0 4px 14px var(--accent-glow); transition: transform 0.2s; margin-top: 10px; }
+.auth-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.auth-btn { width: 100%; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #4f46e5); border: none; color: #fff; font-weight: 700; cursor: pointer; font-size: 16px; box-shadow: 0 4px 14px var(--accent-glow); transition: transform 0.2s; }
 .auth-btn:active { transform: scale(0.96); }
 
-/* Reusable Card Style */
+/* Reusable Card */
 .glass-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; backdrop-filter: blur(10px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+
+/* Top Header & Switch Branch */
+.top-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.switch-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--card-border); color: #fff; font-size: 11px; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.switch-btn:active { background: rgba(255,255,255,0.2); }
 
 /* Countdown */
 .countdown-card { text-align: center; }
@@ -48,16 +52,16 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
 .time-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
 /* Progress */
-.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.prog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
 .bar-container { background: rgba(0,0,0,0.4); height: 8px; border-radius: 99px; overflow: hidden; border: 1px solid var(--card-border); }
-.bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 99px; box-shadow: 0 0 10px var(--green-glow); }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.6s ease; box-shadow: 0 0 10px var(--green-glow); }
 
 /* Navigation */
 .nav-bar { display: flex; background: var(--card-bg); border-radius: 16px; padding: 6px; border: 1px solid var(--card-border); margin: 8px 0; }
 .nav-btn { flex: 1; padding: 12px; background: transparent; border: none; color: var(--text-muted); font-weight: 700; cursor: pointer; border-radius: 12px; font-size: 14px; transition: all 0.3s; }
 .nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px var(--accent-glow); }
 
-/* Main List Layout */
+/* Subject List */
 .section-title { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
 .empty-msg { font-size: 13px; color: var(--text-muted); text-align: center; padding: 16px; background: rgba(0,0,0,0.2); border-radius: 16px; border: 1px dashed var(--card-border); }
 .subject-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
@@ -66,28 +70,28 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
 .sub-info { display: flex; align-items: center; gap: 14px; }
 .sub-icon { font-size: 26px; background: rgba(255,255,255,0.05); width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
 .sub-name { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
-.sub-date { font-size: 11px; color: var(--text-muted); }
+  .sub-date { font-size: 11px; color: var(--text-muted); }
 .sub-pct { font-weight: 800; color: var(--accent); font-size: 16px; }
 .subject-row.locked { background: rgba(30, 41, 59, 0.4); opacity: 0.8; }
 .subject-row.locked .sub-icon { filter: grayscale(1) opacity(0.7); }
 
-/* Chapters view - Updated Header */
-.chapter-header { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(30, 41, 59, 0.8)); border: 1px solid var(--accent-glow); border-radius: 20px; padding: 20px; margin-bottom: 16px; backdrop-filter: blur(10px); }
+/* Chapters view */
+.chapter-header { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(30, 41, 59, 0.8)); border: 1px solid var(--accent-glow); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
 .header-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.back-btn { background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); color: #fff; font-weight: 600; cursor: pointer; font-size: 13px; padding: 6px 14px; border-radius: 99px; display: flex; align-items: center; gap: 6px; transition: background 0.2s; }
-.back-btn:active { background: rgba(255,255,255,0.1); }
+.back-btn { background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); color: #fff; font-weight: 600; cursor: pointer; font-size: 13px; padding: 6px 14px; border-radius: 99px; display: flex; align-items: center; gap: 6px; }
 .ch-date-badge { font-size: 11px; background: rgba(245, 158, 11, 0.15); color: var(--gold); padding: 4px 10px; border-radius: 99px; font-weight: 700; border: 1px solid rgba(245, 158, 11, 0.3); }
 
-/* Chapter Items */
-.chapter-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 14px; transition: all 0.2s; }
-.chapter-item.clickable { cursor: pointer; }
-.chapter-item.clickable:active { transform: scale(0.98); }
+/* Chapter Items & Edit/Delete */
+.chapter-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; }
+.chapter-left { display: flex; align-items: center; gap: 14px; flex: 1; cursor: pointer; }
+.chapter-actions { display: flex; gap: 6px; }
+.action-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text-main); border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: 0.2s; }
+.action-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.1); }
 .chapter-item.done { border-color: rgba(16,185,129,0.4); background: linear-gradient(to right, rgba(16,185,129,0.08), transparent); }
-.chk-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.2s; }
+.chk-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 12px; }
 .chapter-item.done .chk-box { background: var(--green); border-color: var(--green); color: white; box-shadow: 0 0 10px var(--green-glow); }
 .chapter-item.done .ch-name { text-decoration: line-through; color: var(--text-muted); }
-.add-btn { width: 100%; padding: 14px; background: rgba(0,0,0,0.2); border: 1px dashed var(--text-muted); color: var(--text-muted); border-radius: 14px; cursor: pointer; font-weight: 600; margin-top: 8px; font-size: 14px; transition: all 0.2s; }
-.add-btn:active { background: rgba(255,255,255,0.05); }
+.add-btn { width: 100%; padding: 14px; background: rgba(0,0,0,0.2); border: 1px dashed var(--text-muted); color: var(--text-muted); border-radius: 14px; cursor: pointer; font-weight: 600; margin-top: 8px; font-size: 14px; }
 
 /* Routine List */
 .routine-row { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -95,29 +99,31 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
 .rt-sub { color: var(--text-muted); font-size: 13px; font-weight: 500; }
 .routine-row.locked { opacity: 0.6; background: rgba(0,0,0,0.2); border-color: transparent; }
 
-/* Routine Sub-Tabs */
+/* Routine Tabs */
 .routine-tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 14px; border: 1px solid var(--card-border); }
 .rt-tab { flex: 1; padding: 10px; background: transparent; border: none; color: var(--text-muted); font-weight: 700; cursor: pointer; border-radius: 10px; font-size: 13px; transition: all 0.3s; }
 .rt-tab.active { background: var(--card-border); color: #fff; }
 
-/* All Boards Routine Card */
+/* All Boards Card */
 .all-board-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
 .ab-date { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 12px; border-bottom: 1px solid var(--card-border); padding-bottom: 10px; }
 .ab-board-row { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.6; }
 .ab-board-name { font-weight: 700; color: var(--gold); min-width: 65px; flex-shrink: 0; }
 .ab-none { color: var(--text-muted); font-style: italic; }
 
-/* Modal */
+/* Modals & Banners */
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; backdrop-filter: blur(5px); }
 .modal.open { display: flex; }
-
-/* Locked Banner */
 .locked-banner { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: var(--green); padding: 14px; border-radius: 14px; margin-bottom: 16px; font-size: 13px; text-align: center; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-/* Import Area */
-.import-area { text-align: center; margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--card-border); }
-.import-btn { background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); color: var(--text-muted); padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+/* Import/Export Area */
+.import-area { display: flex; gap: 10px; margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--card-border); }
+.import-btn { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); color: var(--text-muted); padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .import-btn:active { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* Clean Input inside Modal */
+.modal-input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.5); color: #fff; outline: none; font-size: 15px; margin-bottom: 16px; }
+.modal-input:focus { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -129,27 +135,22 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
     <h2 style="margin-bottom: 8px;">প্রস্তুতি ট্র্যাকার</h2>
     <p style="font-size: 13px; color: var(--text-muted);">আপনার পড়াশোনার স্মার্ট সঙ্গী</p>
     
-    <input type="text" id="username-input" class="auth-input" placeholder="আপনার নাম লিখুন" maxlength="20">
-    
-    <!-- Group Selection (Only Madrasa) -->
+    <!-- Group Selection (Default Science) -->
     <select id="group-select" class="auth-select">
-      <option value="" disabled selected>আপনার গ্রুপ নির্বাচন করুন</option>
+      <option value="madrasa_science" selected>মাদ্রাসা বিজ্ঞান (Alim Science)</option>
       <option value="madrasa_general">মাদ্রাসা সাধারণ (Alim General)</option>
-      <option value="madrasa_science">মাদ্রাসা বিজ্ঞান (Alim Science)</option>
     </select>
 
     <button class="auth-btn" onclick="login()">শুরু করুন</button>
 
     <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--card-border);">
-      <button class="import-btn" onclick="document.getElementById('import-file').click()">📂 আগের JSON ব্যাকআপ লোড করুন</button>
+      <button class="import-btn" style="width:100%;" onclick="document.getElementById('import-file').click()">📂 ডেটা লোড করুন (Import JSON)</button>
     </div>
   </div>
 </div>
-
 <!-- Main App -->
 <div class="app-container" id="app-container" style="display:none;">
   
-  <!-- Countdown Card -->
   <div class="glass-card countdown-card">
     <div class="exam-title" id="cd-title">পরবর্তী পরীক্ষা লোড হচ্ছে...</div>
     <div class="days-left" id="cd-days">-- দিন বাকি</div>
@@ -160,81 +161,70 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
     </div>
   </div>
 
-  <!-- Progress Card -->
-  <div class="glass-card progress-card">
-    <div class="progress-header">
+  <div class="glass-card">
+    <div class="top-header-row">
+      <h3 style="font-size: 16px;">স্বাগতম!</h3>
+      <button class="switch-btn" onclick="switchBranch()">🔄 শাখা পরিবর্তন</button>
+    </div>
+    
+    <div class="prog-header" style="margin-top: 16px;">
       <div>
-        <h3 id="welcome-text">হ্যালো!</h3>
-        <p style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="group-badge">সামগ্রিক প্রস্তুতি প্রগ্রেস</p>
+        <div class="text-muted" id="group-badge" style="font-weight: 600;">সামগ্রিক প্রস্তুতি</div>
       </div>
-      <div style="font-size:28px; font-weight:800; color:var(--green)" id="total-pct">0%</div>
+      <div style="font-size:26px; font-weight:800; color:var(--green)" id="total-pct">0%</div>
     </div>
     <div class="bar-container"><div class="bar-fill" id="total-bar"></div></div>
   </div>
 
-  <!-- Nav Tabs -->
   <div class="nav-bar">
     <button class="nav-btn active" id="btn-tab-main" onclick="switchView('main')">📚 প্রস্তুতি</button>
     <button class="nav-btn" id="btn-tab-rt" onclick="switchView('routine')">📅 রুটিন</button>
   </div>
 
-  <!-- Subject List View -->
   <div id="page-main">
     <div id="subject-list-container"></div>
     <div class="import-area">
-      <button class="import-btn" onclick="document.getElementById('import-file').click()">📂 ডেটা ব্যাকআপ লোড করুন (JSON)</button>
+      <button class="import-btn" onclick="document.getElementById('import-file').click()">📂 লোড (Import)</button>
+      <button class="import-btn" onclick="exportData()">💾 সেভ (Export)</button>
     </div>
   </div>
   
-  <!-- Chapters View -->
   <div id="page-chapters" style="display:none;">
     <div class="chapter-header">
       <div class="header-actions">
-        <button class="back-btn" onclick="goBack()">
-          <span style="font-size:16px;">←</span> ব্যাক
-        </button>
+        <button class="back-btn" onclick="goBack()"><span style="font-size:16px;">←</span> ব্যাক</button>
         <div class="ch-date-badge" id="ch-exam-date">📅 --</div>
       </div>
       <h2 id="current-subject-name" style="margin-bottom: 16px; font-size: 20px;">বিষয়</h2>
-      
-      <!-- Live Progress Bar inside Subject -->
-      <div class="ch-progress-wrap">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
-          <span id="ch-progress-text" style="font-size:12px; color:var(--text-muted); font-weight:600;">০/০ সম্পন্ন</span>
-          <span id="ch-progress-pct" style="font-weight:800; color:var(--accent); font-size:18px;">0%</span>
-        </div>
-        <div class="bar-container" style="height: 6px; background: rgba(0,0,0,0.5);">
-          <div class="bar-fill" id="ch-progress-bar" style="background: linear-gradient(90deg, #6366f1, #8b5cf6); box-shadow: 0 0 10px var(--accent-glow);"></div>
-        </div>
+      <div class="prog-header" style="margin-bottom: 8px;">
+        <span id="ch-progress-text" style="font-size:12px; color:var(--text-muted); font-weight:600;">০/০ সম্পন্ন</span>
+        <span id="ch-progress-pct" style="font-weight:800; color:var(--accent); font-size:18px;">0%</span>
+      </div>
+      <div class="bar-container" style="height: 6px; background: rgba(0,0,0,0.5);">
+        <div class="bar-fill" id="ch-progress-bar" style="background: linear-gradient(90deg, #6366f1, #8b5cf6); box-shadow: 0 0 10px var(--accent-glow);"></div>
       </div>
     </div>
     
-    <div id="locked-banner" class="locked-banner" style="display: none;">
-      ✅ এই বিষয়ের পরীক্ষা সম্পন্ন হয়েছে!
-    </div>
-
+    <div id="locked-banner" class="locked-banner" style="display: none;">✅ এই বিষয়ের পরীক্ষা সম্পন্ন হয়েছে!</div>
     <div id="chapters-list"></div>
     <button id="btn-add-chapter" class="add-btn" onclick="openAddModal()">+ নতুন অধ্যায় বা আইটেম যোগ করুন</button>
   </div>
 
-  <!-- Routine View -->
   <div id="page-routine" style="display:none;">
     <div class="routine-tabs">
       <button id="rt-tab-my" class="rt-tab active" onclick="switchRtTab('my')">আমার রুটিন</button>
       <button id="rt-tab-all" class="rt-tab" onclick="switchRtTab('all')">সকল বোর্ডের রুটিন</button>
     </div>
-
     <div id="my-routine-list"></div>
     <div id="all-boards-list" style="display: none;"></div>
   </div>
 </div>
 
-<!-- Add Chapter Modal -->
 <div class="modal" id="add-modal">
   <div class="auth-box">
-    <h3 style="margin-bottom:12px;">📝 নতুন আইটেম যোগ</h3>
-    <input type="text" id="ch-title-input" class="auth-input" placeholder="অধ্যায় বা টপিকের নাম">
-    <div style="display:flex; gap:12px; margin-top: 8px;">
+    <h3 id="modal-title" style="margin-bottom:16px;">📝 নতুন আইটেম যোগ</h3>
+    <input type="text" id="ch-title-input" class="modal-input" placeholder="অধ্যায় বা টপিকের নাম" onkeydown="if(event.key === 'Enter') submitChapter()">
+    <div style="display:flex; gap:12px;">
       <button class="auth-btn" style="background:rgba(255,255,255,0.1); color:var(--text-muted); box-shadow:none;" onclick="closeAddModal()">বাতিল</button>
       <button class="auth-btn" onclick="submitChapter()">যোগ করুন</button>
     </div>
@@ -242,8 +232,8 @@ body { background: var(--bg-gradient); color: var(--text-main); min-height: 100v
 </div>
 
 <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
-  <script>
-// --- Dynamic Database for Madrasa Groups ---
+
+<script>
 const ALL_GROUPS_SUBJECTS = {
   madrasa_general: [
     {id:201, name:"কুরআন মাজিদ", icon:"📖", examDate:"2026-07-02"},
@@ -285,7 +275,6 @@ const ALL_GROUPS_SUBJECTS = {
   ]
 };
 
-// ডেটা: সকল বোর্ডের বিস্তারিত রুটিন (আপনার পিডিএফ অনুযায়ী অপরিবর্তিত)
 const ALL_BOARDS_ROUTINE = [
   { date:"2026-07-02", day:"বৃহস্পতিবার", hsc:"বাংলা ১ম পত্র", alim:"কুরআন মাজিদ", tech:"বাংলা-১ ও ২" },
   { date:"2026-07-04", day:"শনিবার", hsc:"বাংলা ২য় পত্র", alim:"আরবি ১ম, আরবি সাহিত্য", tech:"ইংরেজি-১ ও ২" },
@@ -296,7 +285,7 @@ const ALL_BOARDS_ROUTINE = [
   { date:"2026-07-15", day:"বুধবার", hsc:"পদার্থ ২য়, হিসাববিজ্ঞান ২য়, যুক্তিবিদ্যা ২য়", alim:"আরবি ২য় পত্র", tech:"ব্যবসায় সংগঠন, উচ্চতর গণিত" },
   { date:"2026-07-16", day:"বৃহস্পতিবার", hsc:"ভূগোল ১ম, আরবি ১ম, পালি ১ম", alim:"হাদিস ও উসূলুল হাদিস", tech: null },
   { date:"2026-07-18", day:"শনিবার", hsc:"রসায়ন ১ম, ইতিহাস ১ম, ইসলামের ইতিহাস ১ম", alim:"আল ফিকহ ১ম পত্র", tech:"মার্কেটিং, ট্রেড-১" },
-  { date:"2026-07-19", day:"রবিবার", hsc:"উৎপাদন ব্যবস্থাপনা ১ম পত্র", alim:"আল ফিকহ ২য় পত্র", tech: null },
+  { date:"2026-07-19", day:"রবিবার", hsc:"উৎপাদন ব্যবস্থাপনা ১ম", alim:"আল ফিকহ ২য় পত্র", tech: null },
   { date:"2026-07-22", day:"বুধবার", hsc:"রসায়ন ২য়, ইতিহাস ২য়, ইসলামের ইতিহাস ২য়", alim:"তথ্য ও যোগা. প্র.", tech:"কম্পিউটারাইজড একাউন্টিং, ট্রেড-২" },
   { date:"2026-07-23", day:"বৃহস্পতিবার", hsc:"অর্থনীতি ১ম পত্র, প্রকৌশল অঙ্কন ১ম", alim: null, tech: null },
   { date:"2026-07-25", day:"শনিবার", hsc:"অর্থনীতি ২য় পত্র, প্রকৌশল অঙ্কন ২য়", alim:"বালাগাত, পদার্থবিজ্ঞান ১ম, তাজভিদ ১ম", tech:"ডিজিটাল টেকনোলজি" },
@@ -304,33 +293,30 @@ const ALL_BOARDS_ROUTINE = [
   { date:"2026-07-29", day:"বুধবার", hsc:"পৌরনীতি ২য়, জীববিজ্ঞান ২য়, ব্যবসায় সংগঠন ২য়", alim:"রসায়ন ১ম, অর্থনীতি ১ম, পৌরনীতি ১ম", tech:"ই-মার্কেটিং" },
   { date:"2026-07-30", day:"বৃহস্পতিবার", hsc:"মনোবিজ্ঞান ১ম, কৃষিশিক্ষা ১ম, পরিসংখ্যান ১ম", alim: null, tech: null },
   { date:"2026-08-01", day:"শনিবার", hsc:"মনোবিজ্ঞান ২য়, কৃষিশিক্ষা ২য়, পরিসংখ্যান ২য়", alim:"রসায়ন ২য়, অর্থনীতি ২য়, পৌরনীতি ২য়", tech:"ফিন্যান্সিয়াল সার্ভিসেস" },
-  { date:"2026-08-02", day:"রবিবার", hsc:"উচ্চতর গণিত ১ম, ইসলাম শিক্ষা ১ম", alim:"জীববিজ্ঞান ১ম পত্র", tech: null },
-  { date:"2026-08-04", day:"মঙ্গলবার", hsc:"উচ্চতর গণিত ২য়, ইসলাম শিক্ষা ২য়", alim:"জীববিজ্ঞান ২য় পত্র", tech: null },
-  { date:"2026-08-06", day:"বৃহস্পতিবার", hsc:"ফিন্যান্স ১ম, সমাজবিজ্ঞান ১ম, সমাজকর্ম ১ম", alim:"উচ্চতর গণিত ১ম পত্র", tech: null },
-  { date:"2026-08-08", day:"শনিবার", hsc:"ফিন্যান্স ২য়, সমাজবিজ্ঞান ২য়, সমাজকর্ম ২য়", alim:"উচ্চতর গণিত ২য় পত্র", tech: null },
+  { date:"2026-08-02", day:"রবিবার", hsc:"উচ্চতর গণিত ১ম, ইসলাম শিক্ষা ১ম", alim:"জীববিজ্ঞান ১ম", tech: null },
+  { date:"2026-08-04", day:"মঙ্গলবার", hsc:"উচ্চতর গণিত ২য়, ইসলাম শিক্ষা ২য়", alim:"জীববিজ্ঞান ২য়", tech: null },
+  { date:"2026-08-06", day:"বৃহস্পতিবার", hsc:"ফিন্যান্স ১ম, সমাজবিজ্ঞান ১ম, সমাজকর্ম ১ম", alim:"উচ্চতর গণিত ১ম", tech: null },
+  { date:"2026-08-08", day:"শনিবার", hsc:"ফিন্যান্স ২য়, সমাজবিজ্ঞান ২য়, সমাজকর্ম ২য়", alim:"উচ্চতর গণিত ২য়", tech: null },
 ];
-
-const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
 function toBn(n) { return n.toString().split('').map(c => bnNums[parseInt(c)] || c).join(''); }
 function getLocalTodayStr() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 }
-    // === স্মার্ট লক লজিক ===
+
+// 1:00 PM Lock Logic
 function checkIsLocked(examDateStr) {
-  const lockTime = new Date(examDateStr + "T18:00:00");
+  const lockTime = new Date(examDateStr + "T13:00:00");
   return new Date() >= lockTime;
 }
 
-let user = "";
-let userGroup = "";
-let SUBJECTS = [];
-let db = {};
-let currentSubId = null;
+let userGroup = "", SUBJECTS = [], db = {}, currentSubId = null;
+let editChapterIdx = null; 
 
 document.addEventListener('DOMContentLoaded', () => {
   loadStorage();
-  if (user && userGroup) {
+  if (userGroup) {
     document.getElementById("auth-screen").style.display = "none";
     document.getElementById("app-container").style.display = "flex";
     initApp();
@@ -338,36 +324,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function loadStorage() {
-  user = localStorage.getItem("clean_user") || "";
   userGroup = localStorage.getItem("user_group") || "";
-  
   if(userGroup && ALL_GROUPS_SUBJECTS[userGroup]) {
     SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup];
   } else {
-    SUBJECTS = ALL_GROUPS_SUBJECTS['madrasa_general']; 
+    userGroup = 'madrasa_science'; 
+    SUBJECTS = ALL_GROUPS_SUBJECTS['madrasa_science']; 
   }
-  
-  try {
-    db = JSON.parse(localStorage.getItem("clean_db")) || {};
-  } catch(e) { db = {}; }
+  try { db = JSON.parse(localStorage.getItem("clean_db")) || {}; } catch(e) { db = {}; }
   SUBJECTS.forEach(s => { if(!db[s.id]) db[s.id] = []; });
 }
 
 function saveStorage() {
   localStorage.setItem("clean_db", JSON.stringify(db));
-  localStorage.setItem("clean_user", user);
   localStorage.setItem("user_group", userGroup);
 }
 
 function login() {
-  const nameInput = document.getElementById("username-input").value.trim();
   const groupInput = document.getElementById("group-select").value;
-  
-  if(!nameInput) { alert("দয়া করে আপনার নাম লিখুন!"); return; }
-  if(!groupInput) { alert("দয়া করে আপনার গ্রুপ নির্বাচন করুন!"); return; }
-  
-  user = nameInput;
-  userGroup = groupInput;
+  userGroup = groupInput || 'madrasa_science';
   SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup];
   SUBJECTS.forEach(s => { if(!db[s.id]) db[s.id] = []; });
   
@@ -375,6 +350,24 @@ function login() {
   document.getElementById("auth-screen").style.display = "none";
   document.getElementById("app-container").style.display = "flex";
   initApp();
+}
+
+function switchBranch() {
+  if(confirm("আপনি কি নিশ্চিত শাখা পরিবর্তন করতে চান? আগের ডেটা সংরক্ষিত থাকবে।")) {
+    localStorage.removeItem("user_group");
+    location.reload();
+  }
+}
+
+function exportData() {
+  const payload = JSON.stringify({ data: db, group: userGroup });
+  const blob = new Blob([payload], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Exam_Backup_${getLocalTodayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function importData(event) {
@@ -385,35 +378,33 @@ function importData(event) {
     try {
       const parsed = JSON.parse(e.target.result);
       const oldDb = parsed.data || parsed;
-      if (parsed.name) user = parsed.name;
       
-      if(!userGroup) { userGroup = 'madrasa_general'; SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup]; }
+      if(parsed.group && ALL_GROUPS_SUBJECTS[parsed.group]) {
+          userGroup = parsed.group;
+      } else if (!userGroup) { 
+          userGroup = 'madrasa_science'; 
+      }
+      SUBJECTS = ALL_GROUPS_SUBJECTS[userGroup];
 
       SUBJECTS.forEach(s => {
         if (oldDb[s.id] && Array.isArray(oldDb[s.id])) {
           db[s.id] = oldDb[s.id].map(item => ({ name: item.name, done: item.done || false }));
-        } else {
-          db[s.id] = [];
-        }
+        } else { db[s.id] = []; }
       });
       saveStorage();
       document.getElementById("auth-screen").style.display = "none";
       document.getElementById("app-container").style.display = "flex";
       initApp();
-      alert("✅ আগের ডেটা সফলভাবে ইমপোর্ট হয়েছে!");
-    } catch (err) {
-      alert("❌ ফাইলটি সঠিক নয় বা এরর হয়েছে!");
-    }
+      alert("✅ ডেটা সফলভাবে রিস্টোর হয়েছে!");
+    } catch (err) { alert("❌ ফাইলটি সঠিক নয়!"); }
     event.target.value = ''; 
   };
   reader.readAsText(file);
 }
 
 function initApp() {
-  document.getElementById("welcome-text").textContent = `হ্যালো, ${user}! 👋`;
-  
   const groupNames = { madrasa_general: "আলিম সাধারণ", madrasa_science: "আলিম বিজ্ঞান" };
-  document.getElementById("group-badge").textContent = groupNames[userGroup] + " • সামগ্রিক প্রগ্রেস";
+  document.getElementById("group-badge").textContent = groupNames[userGroup] + " • সামগ্রিক প্রস্তুতি";
   
   calculateGlobalProgress();
   renderSubjects();
@@ -425,28 +416,18 @@ function initApp() {
 function startCountdown() {
   function updateTimer() {
     const now = new Date();
-    const todayStr = getLocalTodayStr();
-    
-    // দুপুর ১টা (13:00) পর্যন্ত আজকের পরীক্ষা কাউন্টডাউনে থাকবে
-    const upcoming = SUBJECTS.filter(s => {
-      if (s.examDate > todayStr) return true;
-      if (s.examDate === todayStr && now.getHours() < 13) return true; 
-      return false;
-    });
+    const upcoming = SUBJECTS.filter(s => !checkIsLocked(s.examDate));
 
     if(upcoming.length === 0) {
       document.getElementById("cd-title").textContent = "🎉 সব পরীক্ষা শেষ!";
-      document.getElementById("cd-days").textContent = toBn(0) + " দিন";
-      document.getElementById("cd-h").textContent = "০০";
-      document.getElementById("cd-m").textContent = "০০";
-      document.getElementById("cd-s").textContent = "০০";
+      document.getElementById("cd-days").textContent = "সম্পন্ন";
+      document.getElementById("cd-h").textContent = "০০"; document.getElementById("cd-m").textContent = "০০"; document.getElementById("cd-s").textContent = "০০";
       return;
     }
     
     upcoming.sort((a,b) => new Date(a.examDate) - new Date(b.examDate));
     const next = upcoming[0];
     
-    // টার্গেট: সকাল ১০টা
     const targetTime = new Date(`${next.examDate}T10:00:00`);
     const diff = targetTime.getTime() - now.getTime();
     document.getElementById("cd-title").textContent = `🎯 পরবর্তী: ${next.name}`;
@@ -454,9 +435,7 @@ function startCountdown() {
     if(diff <= 0) {
       document.getElementById("cd-days").textContent = "পরীক্ষা চলমান 📝";
       document.getElementById("cd-days").style.fontSize = "28px";
-      document.getElementById("cd-h").textContent = "০০";
-      document.getElementById("cd-m").textContent = "০০";
-      document.getElementById("cd-s").textContent = "০০";
+      document.getElementById("cd-h").textContent = "০০"; document.getElementById("cd-m").textContent = "০০"; document.getElementById("cd-s").textContent = "০০";
       return;
     }
     
@@ -496,8 +475,8 @@ function updateSubjectLiveProgress(subjectId) {
   document.getElementById("ch-progress-text").textContent = `${toBn(done)}/${toBn(total)} সম্পন্ন`;
   document.getElementById("ch-progress-pct").textContent = pct + "%";
   document.getElementById("ch-progress-bar").style.width = pct + "%";
-    }
-    function renderSubjects() {
+  }
+  function renderSubjects() {
   const container = document.getElementById("subject-list-container");
   container.innerHTML = "";
   
@@ -507,9 +486,7 @@ function updateSubjectLiveProgress(subjectId) {
   
   SUBJECTS.forEach(s => {
     const list = db[s.id] || [];
-    const done = list.filter(c => c.done).length;
-    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
-    
+    const pct = list.length ? Math.round((list.filter(c => c.done).length / list.length) * 100) : 0;
     const isLocked = checkIsLocked(s.examDate);
     
     const rowHtml = `
@@ -570,12 +547,23 @@ function renderChapters(isLocked) {
   
   list.forEach((ch, idx) => {
     const item = document.createElement("div");
-    item.className = `chapter-item ${ch.done ? 'done' : ''} ${!isLocked ? 'clickable' : ''}`;
-    if (!isLocked) { item.onclick = () => toggleChapter(idx); }
-    item.innerHTML = `
-      <div class="chk-box">${ch.done ? '✓' : ''}</div>
-      <span class="ch-name">${toBn(idx+1)}. ${ch.name}</span>
+    item.className = `chapter-item ${ch.done ? 'done' : ''}`;
+    
+    let leftHtml = `
+      <div class="chapter-left" onclick="${!isLocked ? `toggleChapter(${idx})` : ''}">
+        <div class="chk-box">${ch.done ? '✓' : ''}</div>
+        <span class="ch-name">${toBn(idx+1)}. ${ch.name}</span>
+      </div>
     `;
+    
+    let rightHtml = !isLocked ? `
+      <div class="chapter-actions">
+        <button class="action-btn" onclick="openEditModal(${idx})">✏️</button>
+        <button class="action-btn" onclick="deleteChapter(${idx})">🗑️</button>
+      </div>
+    ` : '';
+
+    item.innerHTML = leftHtml + rightHtml;
     container.appendChild(item);
   });
 }
@@ -586,25 +574,51 @@ function toggleChapter(idx) {
   
   const isLocked = checkIsLocked(SUBJECTS.find(x => x.id === currentSubId).examDate);
   renderChapters(isLocked);
-  
   updateSubjectLiveProgress(currentSubId);
   calculateGlobalProgress();
 }
 
+function deleteChapter(idx) {
+  if(confirm("আপনি কি নিশ্চিতভাবে এই আইটেমটি মুছে ফেলতে চান?")) {
+    db[currentSubId].splice(idx, 1);
+    saveStorage();
+    const isLocked = checkIsLocked(SUBJECTS.find(x => x.id === currentSubId).examDate);
+    renderChapters(isLocked);
+    updateSubjectLiveProgress(currentSubId);
+    calculateGlobalProgress();
+  }
+}
+
 function openAddModal() { 
+  editChapterIdx = null; 
+  document.getElementById("modal-title").textContent = "📝 নতুন আইটেম যোগ";
+  document.getElementById("ch-title-input").value = ""; 
+  document.getElementById("add-modal").classList.add("open"); 
+  setTimeout(() => document.getElementById("ch-title-input").focus(), 100);
+}
+
+function openEditModal(idx) {
+  editChapterIdx = idx; 
+  document.getElementById("modal-title").textContent = "✏️ নাম পরিবর্তন";
+  document.getElementById("ch-title-input").value = db[currentSubId][idx].name; 
   document.getElementById("add-modal").classList.add("open"); 
   setTimeout(() => document.getElementById("ch-title-input").focus(), 100);
 }
 
 function closeAddModal() { 
   document.getElementById("add-modal").classList.remove("open"); 
-  document.getElementById("ch-title-input").value = ""; 
 }
 
 function submitChapter() {
   const name = document.getElementById("ch-title-input").value.trim();
   if(!name) return;
-  db[currentSubId].push({ name, done: false });
+  
+  if (editChapterIdx !== null) {
+    db[currentSubId][editChapterIdx].name = name; 
+  } else {
+    db[currentSubId].push({ name, done: false }); 
+  }
+  
   saveStorage();
   closeAddModal();
   
@@ -625,7 +639,7 @@ function renderMyRoutine() {
     div.innerHTML = `
       <div>
         <div class="rt-date">${toBn(r.examDate.split('-').reverse().join('/'))}</div>
-        <div class="rt-sub">${isLocked ? '🔒 ' : ''}${r.name}</div>
+        <div class="text-muted">${isLocked ? '🔒 ' : ''}${r.name}</div>
       </div>
       <div style="font-size:11px; color:${isLocked ? 'var(--text-muted)' : 'var(--gold)'}; font-weight:700; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 6px;">
         ${isLocked ? '✅ সম্পন্ন' : '⏰ সকাল ১০:০০ টা'}
@@ -646,7 +660,7 @@ function renderAllBoardsRoutine() {
     if(isLocked) div.style.opacity = "0.5";
 
     div.innerHTML = `
-      <div class="ab-date">📅 ${toBn(r.date.split('-').reverse().join('/'))} (${r.day}) ${isLocked ? '<span style="color:var(--green); font-size: 12px; margin-left:8px; font-weight:600;">✅ সম্পন্ন</span>' : ''}</div>
+      <div class="ab-date">📅 ${toBn(r.date.split('-').reverse().join('/'))} (${r.day}) ${isLocked ? '<span style="color:var(--green); font-size:12px; margin-left:8px;">✅ সম্পন্ন</span>' : ''}</div>
       <div class="ab-board-row">
         <div class="ab-board-name">সাধারণ:</div>
         <div class="ab-subjects">${r.hsc ? r.hsc : '<span class="ab-none">পরীক্ষা নেই</span>'}</div>
